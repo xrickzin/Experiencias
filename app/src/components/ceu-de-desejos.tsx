@@ -387,12 +387,13 @@ function Estrela({ desejo, horizonte, x, y, largura, aceso, cintila, chegando, o
           numberOfLines={2}
           // As linhas do céu são medidas: a fonte cresce até 1,2x sem invadir a estrela de baixo.
           maxFontSizeMultiplier={1.2}
-          // Do tamanho do texto (não da coluna), para o fio só se esconder onde há palavra.
+          // O texto ocupa a coluna inteira: encolher a caixa dele ao tamanho das palavras fazia o Android
+          // cortar o fim ("Rio de Janeiro -"). A caixa medida é a da coluna, e o fio já a contorna.
           onLayout={(e) => {
             medidas.current.titulo = caixaDe(e.nativeEvent.layout);
             informar();
           }}
-          style={{ alignSelf: 'flex-start', fontFamily: FontFamily.display, fontSize: 15, lineHeight: 19, color: theme.text }}>
+          style={{ fontFamily: FontFamily.display, fontSize: 15, lineHeight: 19, color: theme.text }}>
           {desejo.titulo}
         </ThemedText>
         {detalhes ? (
@@ -404,7 +405,7 @@ function Estrela({ desejo, horizonte, x, y, largura, aceso, cintila, chegando, o
               medidas.current.detalhe = caixaDe(e.nativeEvent.layout);
               informar();
             }}
-            style={{ alignSelf: 'flex-start', fontFamily: FontFamily.voz, fontSize: 13, lineHeight: 17 }}>
+            style={{ fontFamily: FontFamily.voz, fontSize: 13, lineHeight: 17 }}>
             {detalhes}
           </ThemedText>
         ) : null}
