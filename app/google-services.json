@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "180725299741",
+    "project_id": "laco-xrickzin",
+    "storage_bucket": "laco-xrickzin.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:180725299741:android:cbff8c3a3184a3a8c964f4",
+        "android_client_info": {
+          "package_name": "com.xrickzin.laco"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCsQJii9y-1csDzCLEDGZfjUyI2s-FytrQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

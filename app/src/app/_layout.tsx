@@ -13,6 +13,8 @@ import { ExperienciasProvider } from '@/hooks/use-experiencias';
 import { SessaoProvider, useSessao } from '@/hooks/use-sessao';
 import { useTheme } from '@/hooks/use-theme';
 import { aplicarTema, lerPreferenciaDeTema } from '@/services/tema';
+import { AtualizadorDosWidgets } from '@/widgets/atualizar';
+import { AvisosDoApp } from '@/components/avisos-do-app';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -112,6 +114,14 @@ function Navegacao() {
   }
 
   return (
+    <>
+      {/* Com a sessão aberta: avisos deste celular e o retrato dos widgets (ADR 046). */}
+      {acessoLiberado ? (
+        <>
+          <AvisosDoApp />
+          <AtualizadorDosWidgets />
+        </>
+      ) : null}
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={acessoLiberado}>
         <Stack.Screen name="(tabs)" />
@@ -127,5 +137,6 @@ function Navegacao() {
           a sessão muda, a navegação cai na primeira tela disponível, que deve ser Início ou a entrada. */}
       <Stack.Screen name="redefinir-senha" />
     </Stack>
+    </>
   );
 }

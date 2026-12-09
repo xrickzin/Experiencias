@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { AppState } from 'react-native';
 
+import { esquecerEsteAparelho } from '@/services/avisos';
 import { buscarPerfil, sair as sairDaConta, type Perfil } from '@/services/laco';
 import { supabase, supabaseConfigurado } from '@/services/supabase';
 
@@ -109,6 +110,8 @@ export function SessaoProvider({ children }: { children: ReactNode }) {
 
   const sair = useCallback(async () => {
     setRetido(false);
+    // Antes de encerrar a sessão (o servidor precisa saber de quem é o celular).
+    await esquecerEsteAparelho();
     await sairDaConta();
     // Não depende só do evento de saída do Supabase para atualizar o estado.
     await atualizar();

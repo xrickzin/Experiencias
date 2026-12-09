@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { Confirmacao } from '@/components/confirmacao';
@@ -16,6 +16,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useSessao } from '@/hooks/use-sessao';
 import { useTheme } from '@/hooks/use-theme';
+import { definirPreferenciaDeAviso, lerPreferenciasDeAviso, type PreferenciasDeAviso } from '@/services/avisos';
 import { definirFotoDePerfil } from '@/services/fotos';
 import { atualizarMeuNome } from '@/services/laco';
 import { gerarMiniatura } from '@/services/miniatura';
@@ -140,6 +141,8 @@ export default function Ajustes() {
         </ThemedText>
       </View>
 
+      <Avisos />
+
       <View style={{ marginTop: Spacing.five, borderTopWidth: 1, borderTopColor: theme.border, paddingTop: Spacing.four }}>
         <GerenciarCategorias />
       </View>
@@ -222,6 +225,102 @@ function FotoDePerfil() {
       {erro ? <MensagemErro>{erro}</MensagemErro> : null}
       <Button label={temFoto ? 'Trocar foto' : 'Escolher foto'} variant="secondary" loading={trocando} onPress={() => void escolher()} />
       {temFoto ? <Button label="Tirar a foto" variant="text" disabled={trocando} onPress={() => void trocar(null)} /> : null}
+    </View>
+  );
+}
+
+const TIPOS_DE_AVISO: { qual: keyof PreferenciasDeAviso; titulo: string; descricao: string }[] = [
+  {
+    qual: 'outraPessoa',
+    titulo: 'Quando a outra pessoa escreve',
+    descricao: 'Fotos novas numa experiência e, depois de você escrever a sua, a impressão dela.',
+  },
+  { qual: 'comeco', titulo: 'Antes e no começo', descricao: 'Na véspera, às 19h, e quando a experiência começa.' },
+  { qual: 'impressao', titulo: 'Convite para lembrar', descricao: 'No dia seguinte ao fim, se você ainda não escreveu a sua.' },
+];
+
+/**
+ * Os avisos de cada pessoa (ADR 046): cada tipo liga e desliga na hora, só para quem mexe. Nunca
+ * chegam entre 22h e 8h.
+ */
+function Avisos() {
+  const theme = useTheme();
+  const { perfil } = useSessao();
+  const [preferencias, setPreferencias] = useState<PreferenciasDeAviso | null>(null);
+  const [erro, setErro] = useState<string>();
+  const membroId = perfil?.membro_id;
+
+  useEffect(() => {
+    if (!membroId) return;
+    let ativo = true;
+    void lerPreferenciasDeAviso(membroId).then((r) => {
+      if (!ativo || !r) return;
+      if (r.ok) setPreferencias(r.preferencias);
+      else setErro(r.mensagem);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [membroId]);
+
+  async function mudar(qual: keyof PreferenciasDeAviso) {
+    if (!membroId || !preferencias) return;
+    const ligado = !preferencias[qual];
+    setPreferencias({ ...preferencias, [qual]: ligado });
+    setErro(undefined);
+    const r = await definirPreferenciaDeAviso(membroId, qual, ligado);
+    if (!r?.ok) {
+      // Não guardou: volta como estava e avisa.
+      setPreferencias((atuais) => (atuais ? { ...atuais, [qual]: !ligado } : atuais));
+      setErro(r?.mensagem ?? 'Não foi possível guardar agora.');
+    }
+  }
+
+  return (
+    <View style={{ gap: Spacing.three, marginTop: Spacing.five, borderTopWidth: 1, borderTopColor: theme.border, paddingTop: Spacing.four }}>
+      <ThemedText type="subtitle" accessibilityRole="header" style={{ fontSize: 22, lineHeight: 30 }}>
+        Avisos
+      </ThemedText>
+      <ThemedText type="small" themeColor="textSecondary">
+        Nunca chegam entre 22h e 8h. O que acontecer nesse horário espera até a manhã.
+      </ThemedText>
+      {erro ? <MensagemErro>{erro}</MensagemErro> : null}
+      {TIPOS_DE_AVISO.map(({ qual, titulo, descricao }) => {
+        const ligado = preferencias?.[qual] ?? false;
+        return (
+          <Pressable
+            key={qual}
+            accessibilityRole="switch"
+            accessibilityLabel={titulo}
+            accessibilityHint={descricao}
+            accessibilityState={{ checked: ligado, disabled: !preferencias }}
+            disabled={!preferencias}
+            onPress={() => void mudar(qual)}
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: Spacing.three, minHeight: 56, opacity: pressed ? 0.7 : 1 })}>
+            <View style={{ flex: 1, gap: Spacing.half }}>
+              <ThemedText>{titulo}</ThemedText>
+              <ThemedText type="small" themeColor="textSecondary">
+                {descricao}
+              </ThemedText>
+            </View>
+            {/* Ligado: o trilho no fio e a bolinha à direita; não só pela cor. */}
+            <View
+              style={{
+                width: 46,
+                height: 28,
+                borderRadius: 14,
+                padding: 3,
+                justifyContent: 'center',
+                alignItems: ligado ? 'flex-end' : 'flex-start',
+                backgroundColor: ligado ? theme.accent : theme.backgroundSelected,
+                borderWidth: 1,
+                borderColor: ligado ? theme.accent : theme.outline,
+              }}>
+              <View style={{ width: 20, height: 20, borderRadius: 10, backgroundColor: ligado ? theme.background : theme.textSecondary }} />
+            </View>
+          </Pressable>
+        );
+      })}
     </View>
   );
 }

@@ -1,12 +1,14 @@
 {
   "name": "app",
-  "main": "expo-router/entry",
+  "main": "index.ts",
   "version": "1.0.0",
   "dependencies": {
     "@expo/ui": "~58.0.26",
     "@supabase/supabase-js": "^2.117.3",
     "expo": "~58.0.22",
     "expo-constants": "~58.0.14",
+    "expo-dev-client": "~58.0.22",
+    "expo-file-system": "~58.0.16",
     "expo-font": "~58.0.11",
     "expo-image": "~58.0.18",
     "expo-image-manipulator": "~58.0.16",
@@ -14,6 +16,7 @@
     "expo-linking": "~58.0.15",
     "expo-media-library": "~58.0.13",
     "expo-navigation-bar": "~58.0.4",
+    "expo-notifications": "~58.1.11",
     "expo-router": "~58.0.29",
     "expo-secure-store": "~58.0.2",
     "expo-sharing": "~58.0.21",
@@ -24,6 +27,7 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.1",
+    "react-native-android-widget": "^0.26.1",
     "react-native-gesture-handler": "~3.3.0",
     "react-native-reanimated": "4.7.1",
     "react-native-safe-area-context": "~5.10.1",
@@ -61,7 +65,8 @@
       "^@/(.*)$": "<rootDir>/src/$1"
     },
     "setupFiles": [
-      "react-native-gesture-handler/jestSetup.js"
+      "react-native-gesture-handler/jestSetup.js",
+      "<rootDir>/src/__tests__/apoio/gestos.js"
     ],
     "resolver": "react-native-reanimated/jest/resolver.js",
     "testTimeout": 20000

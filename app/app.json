@@ -2,6 +2,7 @@
   "expo": {
     "name": "Laço",
     "slug": "laco",
+    "owner": "xrickzin",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -13,6 +14,7 @@
     },
     "android": {
       "package": "com.xrickzin.laco",
+      "googleServicesFile": "./google-services.json",
       "adaptiveIcon": {
         "backgroundColor": "#670C19",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -53,13 +55,61 @@
           "photosPermission": "O Laço lê a data das suas fotos para guardá-las no dia em que foram tiradas.",
           "savePhotosPermission": "O Laço salva no aparelho as fotos que você pedir.",
           "isAccessMediaLocationEnabled": false,
-          "granularPermissions": ["photo"]
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#670C19",
+          "defaultChannel": "avisos"
+        }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./assets/fonts/Fraunces-SemiBold.ttf",
+            "./assets/fonts/Fraunces-Italic.ttf",
+            "./assets/fonts/Figtree-SemiBold.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "Laco",
+              "label": "Laço",
+              "description": "O próximo momento de vocês e um atalho para criar um desejo.",
+              "minWidth": "250dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 4,
+              "targetCellHeight": 2,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 10800000
+            },
+            {
+              "name": "NossaMemoria",
+              "label": "Nossa memória",
+              "description": "Uma memória do álbum de vocês, que troca a cada dia.",
+              "minWidth": "180dp",
+              "minHeight": "180dp",
+              "targetCellWidth": 3,
+              "targetCellHeight": 3,
+              "resizeMode": "horizontal|vertical",
+              "updatePeriodMillis": 10800000
+            }
+          ]
         }
       ]
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "aa908553-d327-4dc2-9614-f711b04b0063"
+      }
     }
   }
 }
