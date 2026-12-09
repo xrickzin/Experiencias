@@ -26,7 +26,7 @@ Avaliado e adiado: no MVP a palavra-chave continua escolhida pelo casal ([ADR 01
 Com data de término clara, perguntar no dia seguinte se a experiência ainda está acontecendo (permanece em Vivendo e a informação temporal pode ser atualizada) ou terminou (avança para Memória). Sem data de término: sempre manual.
 
 ## Notificações
-Convidar o casal a viver e lembrar, nunca cobrar produtividade.
+Convidar o casal a viver e lembrar, nunca cobrar produtividade. Os primeiros avisos e os widgets entraram no MVP ([ADR 046](../decisions/046-widgets-and-notifications.md)); seguem futuros os avisos contextuais durante o roteiro e "há um ano…".
 - Durante a experiência, contextuais, quando fizer sentido. Ex.: "Daqui a pouco começa o próximo momento de vocês ❤️". Não uma notificação por etapa.
 - Depois da experiência, convite para registrar a impressão. Ex.: "❤️ Uma lembrança de ontem. Como foi essa experiência para você?"
 

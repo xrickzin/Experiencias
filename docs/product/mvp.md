@@ -36,9 +36,11 @@ Escopo atual. **Decisão:** [009](../decisions/009-mvp-scope-and-offline.md).
 
 **Início, Desejos e Nossa História** como as três áreas de navegação.
 
+**Widgets e avisos** (Android): os widgets "Laço" (próximo momento e "+ desejo") e "Nossa memória", e os avisos "a outra pessoa escreveu", "amanhã começa", "começou" e o convite à impressão, nunca entre 22h e 8h, cada tipo desligável em Ajustes ([ADR 046](../decisions/046-widgets-and-notifications.md)).
+
 ## Fora do MVP
 
-gastos/finanças · checklist · mapa no app, coordenadas, geocoding, Places, distância · navegação · vídeos · notificações · retrospectivas · IA para escrever memórias · compartilhamento externo · offline-first · sincronização complexa · recursos sociais · sair ou desfazer o Laço, múltiplos Laços, trocar de parceiro, transferir experiências, trocar a palavra-chave · momento favorito que não seja foto · suporte web.
+gastos/finanças · checklist · mapa no app, coordenadas, geocoding, Places, distância · navegação · vídeos · retrospectivas · IA para escrever memórias · compartilhamento externo · offline-first · sincronização complexa · recursos sociais · sair ou desfazer o Laço, múltiplos Laços, trocar de parceiro, transferir experiências, trocar a palavra-chave · momento favorito que não seja foto · suporte web.
 
 Detalhes preservados em [future.md](./future.md).
 
